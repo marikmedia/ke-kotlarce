@@ -156,15 +156,19 @@ h2{font-size:60px;line-height:1;font-weight:700;margin:16px 0 0}
 .pin div{background:var(--y);color:#111;font-weight:700;padding:10px 14px;white-space:nowrap;font-size:14px;position:relative}
 .pin div:after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:var(--y)}
 /* kde nás najdete */
-.fp{position:fixed;right:0;top:50%;z-index:45;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;background:var(--y);color:#111;padding:16px 11px;border-radius:8px 0 0 8px;box-shadow:-8px 10px 30px #0007;cursor:pointer;transition:padding .25s,background .2s;font-weight:700}
-.fp:hover{padding-right:16px;background:var(--y2)}
-.fp svg{width:26px;height:26px}
-.fp span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.fp{position:fixed;right:0;top:50%;z-index:45;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;width:128px;background:var(--y);color:#111;padding:20px 12px 18px;border-radius:12px 0 0 12px;box-shadow:-10px 12px 34px #000a;cursor:pointer;transition:width .25s,background .2s;text-align:center;animation:fpin 2.6s 2.5s ease-in-out infinite}
+.fp:hover{width:138px;background:var(--y2)}
+.fp svg{width:40px;height:40px;flex:none}
+.fp span{font-family:O;font-size:20px;font-weight:600;line-height:1.05;letter-spacing:.03em;text-transform:uppercase}
+@keyframes fpin{0%,80%,100%{box-shadow:-10px 12px 34px #000a}90%{box-shadow:-10px 12px 34px #000a,0 0 0 10px #ffc21a40}}
+.rider{position:fixed;right:44px;top:0;z-index:46;width:44px;height:44px;pointer-events:none;opacity:0;transition:opacity .3s}
+.rider.on{opacity:1}.rider svg{width:100%;height:100%;filter:drop-shadow(0 6px 10px #0009)}
+.rider:after{content:"";position:absolute;left:50%;bottom:100%;width:4px;margin-left:-2px;height:var(--tr,0px);background:repeating-linear-gradient(180deg,#ffc21a 0 12px,transparent 12px 22px);opacity:.8}
 .fp.go svg{animation:drop .7s cubic-bezier(.3,1.6,.5,1)}
 @keyframes drop{0%{transform:translateY(0)}30%{transform:translateY(-14px) scale(1.1)}60%{transform:translateY(4px) scaleY(.85)}100%{transform:none}}
 .map.hit .pin{animation:pinhit .9s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pinhit{0%{transform:translate(-50%,-260%);opacity:0}60%{transform:translate(-50%,-90%);opacity:1}80%{transform:translate(-50%,-108%)}100%{transform:translate(-50%,-100%)}}
-@media(max-width:900px){.fp{top:auto;bottom:18px;right:16px;transform:none;padding:14px;border-radius:50%}.fp:hover{padding-right:14px}.fp span{display:none}.fp svg{width:24px;height:24px}}
+@media(max-width:900px){.fp{top:auto;bottom:90px;transform:none;flex-direction:row;width:auto;padding:12px 16px 12px 14px;gap:8px;border-radius:30px 0 0 30px}.fp:hover{width:auto}.fp svg{width:26px;height:26px}.fp span{font-size:15px}.fp span br{display:none}.rider{right:20px}}
 /* cookies */
 .ck{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:560px;margin-left:auto;background:#1c1d21;border:1px solid #ffffff1f;border-left:4px solid var(--y);padding:18px 20px;box-shadow:0 20px 50px #000a;font-size:14px;line-height:1.55;color:#d8d9dc;transform:translateY(140%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .ck.on{transform:none}.ck b{color:#fff}.ck a{color:var(--y);text-decoration:underline}
@@ -234,7 +238,8 @@ footer{padding:30px max(5vw,calc((100vw - 1360px)/2));color:#6d6f75;font-size:14
 <div class="pin"><div>Autoservis Ke Kotlářce</div></div><div class="mb"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=50.0700902,14.3609188" target="_blank" rel="noopener">Navigovat · Google Mapy</a><a href="https://mapy.cz/zakladni?q=Ke%20Kotl%C3%A1%C5%99ce%20275%2F2%2C%20Praha&amp;source=coor&amp;x=14.3609188&amp;y=50.0700902&amp;z=17" target="_blank" rel="noopener">Mapy.cz</a></div></div></section>
 <footer><span>© <span id="yr">2026</span> Autoservis, pneuservis, rychloservis Ke Kotlářce · Ke Kotlářce 275/2, Praha 5</span><span><a href="tel:+420770633644" data-go>Tel. 770 633 644</a> · <a href="soukromi/">Ochrana osobních údajů</a> · <a href="#" id="ckset">Cookies</a> · Web: <a href="https://marikmedia.cz" target="_blank" rel="noopener">marikmedia.cz</a></span></footer>
 <div class="ck" id="ck" role="dialog" aria-label="Cookies"><b>Cookies:</b> Tento web nepoužívá analytické ani reklamní cookies a nesleduje Vás. Ukládáme jen technicky nutnou informaci o tom, že jste tuto zprávu zavřeli. <a href="soukromi/">Zásady ochrany osobních údajů</a><div class="cb"><button type="button" id="ckok">Rozumím</button></div></div>
-<a class="fp" id="fp" href="#kontakt" aria-label="Kde nás najdete"><svg viewBox="0 0 24 24" fill="#111"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg><span>Kde nás najdete</span></a>
+<a class="fp" id="fp" href="#kontakt" aria-label="Kde nás najdete"><svg viewBox="0 0 24 24" fill="#111"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg><span>Kde nás<br> najdete</span></a>
+<div class="rider" id="rider"><svg viewBox="0 0 24 24" fill="#ffc21a" stroke="#111" stroke-width="1"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg></div>
 <script>
 const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('s',scrollY>40));
 function tread(id,cx,r,n,w,h){const g=document.getElementById(id);let s='';for(let i=0;i<n;i++){const a=i*360/n;s+=`<rect x="${cx-w/2}" y="${cx-r}" width="${w}" height="${h}" rx="3" transform="rotate(${a} ${cx} ${cx}) skewX(-18)" />`}g.innerHTML=s}
@@ -254,7 +259,14 @@ setTimeout(()=>{location.href=h},480)}));
 document.querySelectorAll('a[href="#poptavka"]').forEach(a=>a.addEventListener('click',()=>{const c=$('kc');setTimeout(()=>{c.classList.remove('ping');void c.offsetWidth;c.classList.add('ping')},650)}));
 /* sezóna: zima říjen–březen, jinak léto */
 $('yr').textContent=new Date().getFullYear();
-$('fp').addEventListener('click',e=>{e.preventDefault();const f=$('fp'),m=document.querySelector('.map');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');setTimeout(()=>{document.getElementById('kontakt').scrollIntoView({behavior:'smooth'});setTimeout(()=>{m.classList.add('on');m.classList.remove('hit');void m.offsetWidth;m.classList.add('hit')},700)},350)});
+$('fp').addEventListener('click',e=>{e.preventDefault();const f=$('fp'),m=document.querySelector('.map'),rd=$('rider'),se=document.scrollingElement;
+document.querySelectorAll('#kontakt .rv,.map').forEach(x=>x.classList.add('on'));f.classList.remove('go');void f.offsetWidth;f.classList.add('go');
+const fr=f.getBoundingClientRect(),y0=se.scrollTop,t0=performance.now()+250,D=1500,ry0=fr.top+8,ry1=innerHeight*.72;
+document.documentElement.style.scrollBehavior='auto';rd.classList.add('on');
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function step(now){const t=Math.min(1,Math.max(0,(now-t0)/D)),k=ease(t),end=se.scrollHeight-innerHeight;se.scrollTop=y0+(end-y0)*k;const ry=ry0+(ry1-ry0)*k;rd.style.transform=`translateY(${ry}px) rotate(${Math.sin(t*18)*6}deg)`;rd.style.setProperty('--tr',Math.max(0,(ry-ry0))*.6+'px');
+if(t<1)requestAnimationFrame(step);else{document.documentElement.style.scrollBehavior='';se.scrollTop=se.scrollHeight;setTimeout(()=>rd.classList.remove('on'),250);m.classList.remove('hit');void m.offsetWidth;m.classList.add('hit')}}
+requestAnimationFrame(step)});
 
 (function(){const ps=[...$('rq').children],ds=[...$('rd').children];let i=0,h=false;function go(k){i=(k+ps.length)%ps.length;ps.forEach((p,j)=>p.classList.toggle('on',j==i));ds.forEach((d,j)=>d.classList.toggle('on',j==i))}ds.forEach((d,j)=>d.onclick=()=>go(j));const r=document.querySelector('.rate');r.onmouseenter=()=>h=true;r.onmouseleave=()=>h=false;setInterval(()=>{if(!h&&!document.hidden)go(i+1)},5000)})();
 
