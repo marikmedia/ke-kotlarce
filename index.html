@@ -20,7 +20,7 @@
 :root{--as:#131417;--as2:#1c1d21;--as3:#26282d;--y:#ffc21a;--y2:#ffd65c;--w:#f4f4f2;--mu:#9a9ca3}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--as);color:var(--w);font-family:D,sans-serif;overflow-x:hidden}
+body{background:var(--as);color:var(--w);font-family:D,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 a{color:inherit;text-decoration:none}
 h1,h2,h3,.o{font-family:O;text-transform:uppercase;letter-spacing:.01em}
 /* nav */
@@ -67,14 +67,14 @@ h1 span:nth-child(2) i{animation-delay:.1s}h1 span:nth-child(3) i{animation-dela
 .skid{position:absolute;right:calc(max(9vw,calc((100vw - 1360px)/2 + 60px)) + 120px);bottom:66px;height:14px;width:0;background:repeating-linear-gradient(90deg,#000a 0 10px,transparent 10px 16px);z-index:1;animation:skid 1.8s cubic-bezier(.15,.75,.25,1) forwards;transform-origin:right}
 @keyframes skid{to{width:560px;opacity:.6}}
 .rate{position:absolute;right:calc(max(9vw,calc((100vw - 1360px)/2 + 60px)) + 300px);top:150px;z-index:3;background:#fff;color:#111;padding:14px 18px;border-radius:6px;box-shadow:0 20px 40px #0008;opacity:0;animation:pop .6s 1.7s cubic-bezier(.3,1.5,.5,1) forwards}
-.rate b{font-family:O;font-size:34px;display:block;line-height:1}.rate span{color:#e8a600;letter-spacing:2px}.rate small{display:block;font-size:12px;color:#555;margin-top:2px}
-.rate{width:250px}
-.rq{position:relative;margin-top:12px;padding-top:12px;border-top:1px solid #e6e6e6;height:96px}
-.rq p{position:absolute;inset:12px 0 0;font-size:13px;line-height:1.45;color:#222;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}
+.rate b{font-family:O;font-size:40px;display:block;line-height:1}.rate span{color:#e8a600;letter-spacing:2px;font-size:18px}.rate small{display:block;font-size:13.5px;color:#555;margin-top:2px}
+.rate{width:330px;padding:18px 22px!important;border-radius:8px}
+.rq{position:relative;margin-top:14px;padding-top:14px;border-top:1px solid #e6e6e6;height:112px}
+.rq p{position:absolute;inset:14px 0 0;font-size:15.5px;line-height:1.5;color:#1a1a1a;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}
 .rq p.on{opacity:1;transform:none}
-.rq em{display:block;font-style:normal;font-size:11px;color:#888;margin-top:6px}
+.rq em{display:block;font-style:normal;font-size:12.5px;color:#777;margin-top:8px}
 .rd{display:flex;gap:6px;margin-top:8px}.rd i{width:7px;height:7px;border-radius:4px;background:#d6d6d6;cursor:pointer;transition:.3s}.rd i.on{background:#e8a600;width:18px}
-@keyframes pop{from{opacity:0;transform:scale(.6) rotate(-6deg)}to{opacity:1;transform:rotate(-3deg)}}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.92)}to{opacity:1;transform:none}}
 /* sections */
 section{padding:110px max(5vw,calc((100vw - 1360px)/2));position:relative}
 .kk{font-size:13px;letter-spacing:.25em;color:var(--y);font-weight:600;display:flex;align-items:center;gap:12px}
@@ -183,8 +183,8 @@ h2{font-size:60px;line-height:1;font-weight:700;margin:16px 0 0}
 .mb a{background:#131417e6;border:1.5px solid #ffffff30;padding:12px 16px;font-weight:600;font-size:14px;transition:.2s}.mb a:hover{border-color:var(--y);color:var(--y)}
 footer a{color:#9a9ca3}footer a:hover{color:var(--y)}
 footer{padding:30px max(5vw,calc((100vw - 1360px)/2));color:#6d6f75;font-size:14px;display:flex;justify-content:space-between;border-top:1px solid #ffffff10}
-@media(min-width:901px) and (max-width:1250px){.tyre{width:330px;height:330px;right:2vw}.skid{right:calc(2vw + 90px)}.rate{right:calc(2vw + 230px);top:130px}.hc{max-width:52vw}h1{font-size:76px}}
-@media(max-width:900px){.hero{min-height:0!important}.tyre{width:190px!important;height:190px!important;right:-50px!important;bottom:80px!important}.skid{display:none}.lg small{display:none}.tel .tn{display:none}.tel:after{content:"Zavolat"}nav{gap:12px;padding:16px 5vw}.b2{background:#131417}.kb b{font-size:24px}.kb2 b{font-size:14.5px}.kb .ka{display:none}.kb{padding:16px;gap:14px}.kb .ki{width:46px;height:46px}.wz{padding:26px 20px}.hc{padding:110px 5vw 400px 0}.bigtel{font-size:34px}footer{flex-direction:column;gap:8px}.tel{padding:10px 14px}.lg span{font-size:17px}#poptavka{gap:40px}section{padding:80px 5vw}.stt b{font-size:48px}.map{height:360px}h1{font-size:54px}.tyre{width:220px;height:220px;right:-30px}.rate{right:auto;left:5vw;top:auto;bottom:130px;width:min(250px,62vw);padding:12px 14px}.rate b{font-size:28px}.rq{height:104px}.sv,#poptavka,#pneu,#kontakt,.stt{grid-template-columns:1fr}.n{display:none}h2{font-size:42px}.big{height:300px}.big svg{width:300px;height:300px}.sh{display:block}}
+@media(min-width:901px) and (max-width:1250px){.tyre{width:330px;height:330px;right:2vw}.skid{right:calc(2vw + 90px)}.rate{right:calc(2vw + 200px);top:120px}.hc{max-width:52vw}h1{font-size:76px}}
+@media(max-width:900px){.hero{min-height:0!important}.tyre{width:190px!important;height:190px!important;right:-50px!important;bottom:80px!important}.skid{display:none}.lg small{display:none}.tel .tn{display:none}.tel:after{content:"Zavolat"}nav{gap:12px;padding:16px 5vw}.b2{background:#131417}.kb b{font-size:24px}.kb2 b{font-size:14.5px}.kb .ka{display:none}.kb{padding:16px;gap:14px}.kb .ki{width:46px;height:46px}.wz{padding:26px 20px}.hc{padding:110px 5vw 430px 0}.bigtel{font-size:34px}footer{flex-direction:column;gap:8px}.tel{padding:10px 14px}.lg span{font-size:17px}#poptavka{gap:40px}section{padding:80px 5vw}.stt b{font-size:48px}.map{height:360px}h1{font-size:54px}.tyre{width:220px;height:220px;right:-30px}.rate{right:auto;left:5vw;top:auto;bottom:120px;width:min(330px,84vw);padding:16px 18px!important}.rate b{font-size:32px}.rq{height:118px}.rq p{font-size:15px}.sv,#poptavka,#pneu,#kontakt,.stt{grid-template-columns:1fr}.n{display:none}h2{font-size:42px}.big{height:300px}.big svg{width:300px;height:300px}.sh{display:block}}
 </style></head><body>
 <nav id="nav"><a class="lg" href="#"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="#ffc21a" stroke-width="4"/><circle cx="20" cy="20" r="7" fill="#ffc21a"/><g stroke="#ffc21a" stroke-width="3"><path d="M20 13V4M20 27v9M13 20H4M27 20h9"/></g></svg><span>Autoservis Ke Kotlářce<small>AUTO · PNEU · RYCHLOSERVIS</small></span></a>
 <a class="n" href="#sluzby">Služby</a><a class="n" href="#poptavka">Objednat</a><a class="n" href="#kontakt">Kontakt</a>
