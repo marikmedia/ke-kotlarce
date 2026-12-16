@@ -52,8 +52,8 @@ h1 span:nth-child(2) i{animation-delay:.1s}h1 span:nth-child(3) i{animation-dela
 .b2{display:inline-flex;align-items:center;gap:10px;background:#2b2d33;color:#fff;padding:18px 28px;font-weight:700;cursor:pointer;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);transition:background .2s,color .2s,transform .2s}
 .b2:hover{background:#34363d;color:var(--y);transform:translateY(-2px)}.b2 svg{width:17px;height:17px}.b2 path{fill:currentColor}
 .b2.go{animation:press .5s}.b2.go svg{animation:ring .5s}
-.toast{position:fixed;left:50%;top:86px;z-index:70;transform:translate(-50%,-260%);background:var(--y);color:#111;font-weight:700;padding:14px 22px;box-shadow:0 18px 40px #000a;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);transition:transform .45s cubic-bezier(.2,.8,.2,1);max-width:92vw;width:max-content;text-align:center;font-size:15px}
-.toast.on{transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;top:86px;z-index:70;transform:translate(-50%,-30px);opacity:0;visibility:hidden;pointer-events:none;background:var(--y);color:#111;font-weight:700;padding:14px 22px;box-shadow:0 18px 40px #000a;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s,visibility .3s;max-width:92vw;width:max-content;text-align:center;font-size:15px}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
 /* road + tyre */
 .road{position:absolute;left:0;right:0;bottom:0;height:96px;background:#0d0e10;border-top:4px solid #2c2e33;z-index:1}
 .road:before{content:"";position:absolute;left:0;right:0;top:42px;height:6px;background:repeating-linear-gradient(90deg,var(--y) 0 70px,transparent 70px 130px);animation:dash 1.6s linear infinite;opacity:.75}
@@ -68,6 +68,12 @@ h1 span:nth-child(2) i{animation-delay:.1s}h1 span:nth-child(3) i{animation-dela
 @keyframes skid{to{width:560px;opacity:.6}}
 .rate{position:absolute;right:calc(max(9vw,calc((100vw - 1360px)/2 + 60px)) + 300px);top:150px;z-index:3;background:#fff;color:#111;padding:14px 18px;border-radius:6px;box-shadow:0 20px 40px #0008;opacity:0;animation:pop .6s 1.7s cubic-bezier(.3,1.5,.5,1) forwards}
 .rate b{font-family:O;font-size:34px;display:block;line-height:1}.rate span{color:#e8a600;letter-spacing:2px}.rate small{display:block;font-size:12px;color:#555;margin-top:2px}
+.rate{width:250px}
+.rq{position:relative;margin-top:12px;padding-top:12px;border-top:1px solid #e6e6e6;height:96px}
+.rq p{position:absolute;inset:12px 0 0;font-size:13px;line-height:1.45;color:#222;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}
+.rq p.on{opacity:1;transform:none}
+.rq em{display:block;font-style:normal;font-size:11px;color:#888;margin-top:6px}
+.rd{display:flex;gap:6px;margin-top:8px}.rd i{width:7px;height:7px;border-radius:4px;background:#d6d6d6;cursor:pointer;transition:.3s}.rd i.on{background:#e8a600;width:18px}
 @keyframes pop{from{opacity:0;transform:scale(.6) rotate(-6deg)}to{opacity:1;transform:rotate(-3deg)}}
 /* sections */
 section{padding:110px max(5vw,calc((100vw - 1360px)/2));position:relative}
@@ -149,24 +155,6 @@ h2{font-size:60px;line-height:1;font-weight:700;margin:16px 0 0}
 @keyframes pl{from{transform:scale(.5);opacity:1}to{transform:scale(3.2);opacity:0}}
 .pin div{background:var(--y);color:#111;font-weight:700;padding:10px 14px;white-space:nowrap;font-size:14px;position:relative}
 .pin div:after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:var(--y)}
-/* recenze */
-#recenze{background:var(--as)}
-.rvw{display:flex;gap:22px;margin-top:46px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding-bottom:4px}
-.rvw::-webkit-scrollbar{display:none}
-.rc{flex:0 0 calc((100% - 44px)/3);scroll-snap-align:start;background:var(--as2);padding:30px 28px;border-top:4px solid var(--y);position:relative}
-.rc .st5{color:var(--y);letter-spacing:3px;font-size:18px}
-.rc q{display:block;margin-top:14px;font-size:17px;line-height:1.6;color:#e2e3e6;quotes:"„" "“"}
-.rc .who{margin-top:20px;display:flex;align-items:center;gap:12px}
-.rc .av{width:42px;height:42px;border-radius:50%;background:var(--y);color:#111;display:grid;place-items:center;font-family:O;font-weight:700;font-size:19px}
-.rc .who b{display:block}.rc .who small{color:var(--mu);font-size:13px}
-.rc .g{position:absolute;right:22px;top:26px;font-weight:700;font-size:13px;color:var(--mu)}
-.rnav{display:flex;align-items:center;gap:14px;margin-top:26px}
-.rnav button{width:46px;height:46px;border:1.5px solid #ffffff30;background:none;color:#fff;font-size:20px;cursor:pointer;transition:.2s}.rnav button:hover{border-color:var(--y);color:var(--y)}
-.dots{display:flex;gap:8px}.dots i{width:9px;height:9px;background:#ffffff30;cursor:pointer;transition:.3s}.dots i.on{background:var(--y);width:26px}
-.rnav a{margin-left:auto;color:var(--y);font-weight:600;font-size:15px}
-.rnav.solo button,.rnav.solo .dots{display:none}
-@media(max-width:1100px){.rc{flex-basis:calc((100% - 22px)/2)}}
-@media(max-width:700px){.rc{flex-basis:88%}.rnav a{margin-left:0;width:100%}.rnav{flex-wrap:wrap}}
 /* cookies */
 .ck{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:560px;margin-left:auto;background:#1c1d21;border:1px solid #ffffff1f;border-left:4px solid var(--y);padding:18px 20px;box-shadow:0 20px 50px #000a;font-size:14px;line-height:1.55;color:#d8d9dc;transform:translateY(140%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .ck.on{transform:none}.ck b{color:#fff}.ck a{color:var(--y);text-decoration:underline}
@@ -196,10 +184,10 @@ h2{font-size:60px;line-height:1;font-weight:700;margin:16px 0 0}
 footer a{color:#9a9ca3}footer a:hover{color:var(--y)}
 footer{padding:30px max(5vw,calc((100vw - 1360px)/2));color:#6d6f75;font-size:14px;display:flex;justify-content:space-between;border-top:1px solid #ffffff10}
 @media(min-width:901px) and (max-width:1250px){.tyre{width:330px;height:330px;right:2vw}.skid{right:calc(2vw + 90px)}.rate{right:calc(2vw + 230px);top:130px}.hc{max-width:52vw}h1{font-size:76px}}
-@media(max-width:900px){.hero{min-height:0!important}.tyre{width:190px!important;height:190px!important;right:-50px!important;bottom:80px!important}.skid{display:none}.lg small{display:none}.tel .tn{display:none}.tel:after{content:"Zavolat"}nav{gap:12px;padding:16px 5vw}.b2{background:#131417}.kb b{font-size:24px}.kb2 b{font-size:14.5px}.kb .ka{display:none}.kb{padding:16px;gap:14px}.kb .ki{width:46px;height:46px}.wz{padding:26px 20px}.hc{padding:110px 5vw 300px 0}.bigtel{font-size:34px}footer{flex-direction:column;gap:8px}.tel{padding:10px 14px}.lg span{font-size:17px}#poptavka{gap:40px}section{padding:80px 5vw}.stt b{font-size:48px}.map{height:360px}h1{font-size:54px}.tyre{width:220px;height:220px;right:-30px}.rate{display:none}.sv,#poptavka,#pneu,#kontakt,.stt{grid-template-columns:1fr}.n{display:none}h2{font-size:42px}.big{height:300px}.big svg{width:300px;height:300px}.sh{display:block}}
+@media(max-width:900px){.hero{min-height:0!important}.tyre{width:190px!important;height:190px!important;right:-50px!important;bottom:80px!important}.skid{display:none}.lg small{display:none}.tel .tn{display:none}.tel:after{content:"Zavolat"}nav{gap:12px;padding:16px 5vw}.b2{background:#131417}.kb b{font-size:24px}.kb2 b{font-size:14.5px}.kb .ka{display:none}.kb{padding:16px;gap:14px}.kb .ki{width:46px;height:46px}.wz{padding:26px 20px}.hc{padding:110px 5vw 400px 0}.bigtel{font-size:34px}footer{flex-direction:column;gap:8px}.tel{padding:10px 14px}.lg span{font-size:17px}#poptavka{gap:40px}section{padding:80px 5vw}.stt b{font-size:48px}.map{height:360px}h1{font-size:54px}.tyre{width:220px;height:220px;right:-30px}.rate{right:auto;left:5vw;top:auto;bottom:130px;width:min(250px,62vw);padding:12px 14px}.rate b{font-size:28px}.rq{height:104px}.sv,#poptavka,#pneu,#kontakt,.stt{grid-template-columns:1fr}.n{display:none}h2{font-size:42px}.big{height:300px}.big svg{width:300px;height:300px}.sh{display:block}}
 </style></head><body>
 <nav id="nav"><a class="lg" href="#"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="#ffc21a" stroke-width="4"/><circle cx="20" cy="20" r="7" fill="#ffc21a"/><g stroke="#ffc21a" stroke-width="3"><path d="M20 13V4M20 27v9M13 20H4M27 20h9"/></g></svg><span>Autoservis Ke Kotlářce<small>AUTO · PNEU · RYCHLOSERVIS</small></span></a>
-<a class="n" href="#sluzby">Služby</a><a class="n" href="#recenze">Recenze</a><a class="n" href="#poptavka">Objednat</a><a class="n" href="#kontakt">Kontakt</a>
+<a class="n" href="#sluzby">Služby</a><a class="n" href="#poptavka">Objednat</a><a class="n" href="#kontakt">Kontakt</a>
 <a class="tel" href="tel:+420770633644" data-go><svg width="16" height="16" viewBox="0 0 24 24"><path fill="#111" d="M6.6 10.8a15.2 15.2 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span class="tn">770 633 644</span></a></nav>
 
 <header class="hero"><div class="grid"></div>
@@ -207,7 +195,8 @@ footer{padding:30px max(5vw,calc((100vw - 1360px)/2));color:#6d6f75;font-size:14
 <h1><span><i>Servis,</i></span><span><i>který Vás</i></span><span><i>nezdrží.</i></span></h1>
 <p>Opravy všech značek, přezutí pneumatik a rychlý servis na počkání. Zavolejte nebo napište a domluvíme termín i cenu.</p>
 <div class="hb"><a class="b1" href="#poptavka">Objednat opravu <span class="ar">→</span></a><a class="b2" href="tel:+420770633644" data-go><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.2 15.2 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>Zavolat</span></a></div></div>
-<div class="rate"><b>5,0</b><span>★★★★★</span><small>Hodnocení na Google</small></div>
+<div class="rate"><b>5,0</b><span>★★★★★</span><small>Hodnocení na Google</small>
+<div class="rq" id="rq"><p class="on">„Děkuji za opravu automatické převodovky u Lexusu IS250. Jezdím a užívám si to.“<em>Grsch · přeloženo z ruštiny</em></p><p>„Nejlepší mechanik, hned nás přijal a opravil nám pneumatiku. Velmi pečlivý a šikovný.“<em>Catalina · přeloženo z italštiny</em></p></div><div class="rd" id="rd"><i class="on"></i><i></i></div></div>
 <div class="skid"></div>
 <div class="tyre"><svg viewBox="0 0 420 420"><defs><radialGradient id="rg" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#2b2d31"/><stop offset="1" stop-color="#0b0b0c"/></radialGradient></defs>
 <circle cx="210" cy="210" r="205" fill="url(#rg)"/>
@@ -222,13 +211,6 @@ footer{padding:30px max(5vw,calc((100vw - 1360px)/2));color:#6d6f75;font-size:14
 <div class="s rv" style="transition-delay:.1s"><span class="num">02</span><svg viewBox="0 0 56 56" fill="none" stroke="#ffc21a" stroke-width="3.5"><circle cx="28" cy="28" r="23"/><circle cx="28" cy="28" r="9"/><path d="M28 5v14M28 37v14M5 28h14M37 28h14"/></svg><h3>Pneuservis</h3><ul><li>Přezutí letní / zimní</li><li>Vyvážení kol</li><li>Oprava defektu</li><li>Kontrola dezénu a tlaku</li></ul></div>
 <div class="s rv" style="transition-delay:.2s"><span class="num">03</span><svg viewBox="0 0 56 56" fill="none" stroke="#ffc21a" stroke-width="3.5" stroke-linecap="round"><circle cx="28" cy="31" r="20"/><path d="M28 31l9-9M22 5h12M28 5v6"/></svg><h3>Rychloservis</h3><ul><li>Výměna oleje a filtrů</li><li>Žárovky, stěrače, baterie</li><li>Kapaliny a klimatizace</li><li>Na počkání</li></ul></div>
 </div></section>
-
-<section id="recenze"><div class="sh rv"><div><div class="kk">RECENZE Z GOOGLU</div><h2>Co říkají<br>naši zákazníci</h2></div><p>Hodnocení 5,0 z 5 na Googlu. Děkujeme všem, kteří nám věří.</p></div>
-<div class="rvw rv" id="rvw">
-<div class="rc"><span class="g">Google</span><div class="st5">★★★★★</div><q>Děkuji za opravu automatické převodovky u Lexusu IS250. Jezdím a užívám si to.</q><div class="who"><span class="av">G</span><span><b>Grsch</b><small>Oprava převodovky · přeloženo z ruštiny</small></span></div></div>
-<div class="rc"><span class="g">Google</span><div class="st5">★★★★★</div><q>Nejlepší mechanik, hned nás přijal a opravil nám pneumatiku. Velmi pečlivý a šikovný. Upřímně děkujeme a přejeme hodně zdraví.</q><div class="who"><span class="av">C</span><span><b>Catalina</b><small>Oprava pneumatiky · přeloženo z italštiny</small></span></div></div>
-</div>
-<div class="rnav" id="rnav"><button type="button" id="rp" aria-label="Předchozí recenze">←</button><div class="dots" id="dots"></div><button type="button" id="rn" aria-label="Další recenze">→</button><a href="https://www.google.com/maps/search/?api=1&amp;query=Autoservis%2C%20pneuservis%2C%20rychloservis%20Ke%20Kotl%C3%A1%C5%99ce%20275%2F2%20Praha" target="_blank" rel="noopener">Všechny recenze na Googlu →</a></div></section>
 
 <section id="poptavka"><div class="rv"><div class="kk">OBJEDNÁNÍ OPRAVY</div><h2>Zavolejte<br>nebo napište</h2><p>Řekněte nám, co auto potřebuje. Domluvíme termín, řekneme Vám cenu předem a auto Vám vrátíme bez zbytečného čekání.</p></div>
 <div class="wz rv" id="kc"><div class="kh">Kontakt na servis</div>
@@ -261,15 +243,8 @@ setTimeout(()=>{location.href=h},480)}));
 document.querySelectorAll('a[href="#poptavka"]').forEach(a=>a.addEventListener('click',()=>{const c=$('kc');setTimeout(()=>{c.classList.remove('ping');void c.offsetWidth;c.classList.add('ping')},650)}));
 /* sezóna: zima říjen–březen, jinak léto */
 $('yr').textContent=new Date().getFullYear();
-(function(){const t=$('rvw'),cards=[...t.children],d=$('dots'),nav=$('rnav');let i=0,timer,hold=false;
-function per(){return Math.max(1,Math.round(t.clientWidth/cards[0].offsetWidth))}
-function pages(){return Math.max(1,cards.length-per()+1)}
-function draw(){const n=pages();nav.classList.toggle('solo',n<2);if(d.children.length!=n){d.innerHTML='';for(let k=0;k<n;k++){const e=document.createElement('i');e.onclick=()=>go(k);d.appendChild(e)}}[...d.children].forEach((e,k)=>e.classList.toggle('on',k==i))}
-function go(k){const n=pages();i=(k+n)%n;t.scrollTo({left:cards[i].offsetLeft-t.offsetLeft,behavior:'smooth'});draw()}
-$('rp').onclick=()=>go(i-1);$('rn').onclick=()=>go(i+1);
-t.addEventListener('scroll',()=>{clearTimeout(t._s);t._s=setTimeout(()=>{const x=t.scrollLeft;let b=0;cards.forEach((c,k)=>{if(Math.abs(c.offsetLeft-t.offsetLeft-x)<Math.abs(cards[b].offsetLeft-t.offsetLeft-x))b=k});i=Math.min(b,pages()-1);draw()},120)});
-['mouseenter','touchstart','focusin'].forEach(e=>t.parentNode.addEventListener(e,()=>hold=true,{passive:true}));['mouseleave','touchend','focusout'].forEach(e=>t.parentNode.addEventListener(e,()=>hold=false,{passive:true}));
-timer=setInterval(()=>{if(!hold&&pages()>1&&!document.hidden)go(i+1)},5000);addEventListener('resize',draw);draw()})();
+(function(){const ps=[...$('rq').children],ds=[...$('rd').children];let i=0,h=false;function go(k){i=(k+ps.length)%ps.length;ps.forEach((p,j)=>p.classList.toggle('on',j==i));ds.forEach((d,j)=>d.classList.toggle('on',j==i))}ds.forEach((d,j)=>d.onclick=()=>go(j));const r=document.querySelector('.rate');r.onmouseenter=()=>h=true;r.onmouseleave=()=>h=false;setInterval(()=>{if(!h&&!document.hidden)go(i+1)},5000)})();
+
 
 (function(){const c=$('ck');let ok=null;try{ok=localStorage.getItem('kk_ck')}catch(e){}if(!ok)setTimeout(()=>c.classList.add('on'),900);$('ckok').onclick=()=>{try{localStorage.setItem('kk_ck','1')}catch(e){}c.classList.remove('on')};$('ckset').onclick=e=>{e.preventDefault();c.classList.add('on')}})();
 </script><div class="toast" id="toast" role="status" aria-live="polite"></div>
