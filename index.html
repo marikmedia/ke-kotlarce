@@ -3,6 +3,11 @@
 <title>Autoservis Ke Kotlářce – autoservis, pneuservis, rychloservis Praha 5</title>
 <meta name="description" content="Autoservis, pneuservis a rychloservis Ke Kotlářce 275/2, Praha 5 – Košíře. Opravy všech značek, přezutí pneu, výměna oleje. Objednejte se na 770 633 644.">
 <meta name="theme-color" content="#131417">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://marikmedia.cz/ke-kotlarce/">
+<meta property="og:url" content="https://marikmedia.cz/ke-kotlarce/"><meta property="og:image" content="https://marikmedia.cz/ke-kotlarce/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="Autoservis Ke Kotlářce – Praha 5">
 <meta property="og:description" content="Autoservis, pneuservis a rychloservis v Košířích. Objednejte se telefonicky nebo e-mailem.">
 <meta property="og:type" content="website"><meta property="og:locale" content="cs_CZ">
@@ -19,8 +24,8 @@ body{background:var(--as);color:var(--w);font-family:D,sans-serif;overflow-x:hid
 a{color:inherit;text-decoration:none}
 h1,h2,h3,.o{font-family:O;text-transform:uppercase;letter-spacing:.01em}
 /* nav */
-nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;gap:34px;padding:20px 5vw;transition:.4s}
-nav.s{background:rgba(19,20,23,.92);backdrop-filter:blur(10px);padding:12px 5vw;box-shadow:0 1px 0 #ffffff14}
+nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;gap:34px;padding:20px max(5vw,calc((100vw - 1360px)/2));transition:.4s}
+nav.s{background:rgba(19,20,23,.92);backdrop-filter:blur(10px);padding:12px max(5vw,calc((100vw - 1360px)/2));box-shadow:0 1px 0 #ffffff14}
 .lg{display:flex;align-items:center;gap:12px;margin-right:auto;font-family:O;font-weight:600;font-size:21px;text-transform:uppercase;line-height:1}
 .lg small{display:block;font-family:D;font-weight:500;font-size:11px;letter-spacing:.2em;color:var(--y);margin-top:4px}
 .lg svg{width:38px;height:38px}
@@ -28,9 +33,9 @@ nav.s{background:rgba(19,20,23,.92);backdrop-filter:blur(10px);padding:12px 5vw;
 .tel{display:flex;align-items:center;gap:10px;background:var(--y);color:#111;font-weight:700;padding:11px 20px;border-radius:3px;font-size:15px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);transition:transform .2s}
 .tel:hover{transform:translateY(-2px)}
 /* hero */
-.hero{position:relative;height:800px;overflow:hidden;background:radial-gradient(circle at 78% 40%,#2a2c32 0%,var(--as) 60%)}
+.hero{position:relative;height:min(800px,max(640px,100vh));overflow:hidden;background:radial-gradient(circle at 78% 40%,#2a2c32 0%,var(--as) 60%)}
 .grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(180deg,#000 30%,transparent)}
-.hc{position:absolute;left:5vw;top:140px;z-index:3;max-width:640px}
+.hc{position:absolute;left:max(5vw,calc((100vw - 1360px)/2));top:140px;z-index:3;max-width:640px}
 .tag{display:inline-flex;align-items:center;gap:10px;border:1px solid #ffffff26;padding:8px 14px;border-radius:40px;font-size:14px;color:#ddd;opacity:0;animation:fd .7s .2s forwards}
 .tag b{color:var(--y);letter-spacing:.1em}
 h1{font-size:92px;line-height:.98;font-weight:700;margin:26px 0 24px}
@@ -49,19 +54,19 @@ h1 span:nth-child(2) i{animation-delay:.1s}h1 span:nth-child(3) i{animation-dela
 .road{position:absolute;left:0;right:0;bottom:0;height:96px;background:#0d0e10;border-top:4px solid #2c2e33;z-index:1}
 .road:before{content:"";position:absolute;left:0;right:0;top:42px;height:6px;background:repeating-linear-gradient(90deg,var(--y) 0 70px,transparent 70px 130px);animation:dash 1.6s linear infinite;opacity:.75}
 @keyframes dash{to{background-position:-130px 0}}
-.tyre{position:absolute;right:9vw;bottom:66px;width:440px;height:440px;z-index:2;animation:roll 1.8s cubic-bezier(.15,.75,.25,1) forwards;transform:translateX(-900px)}
+.tyre{position:absolute;right:max(9vw,calc((100vw - 1360px)/2 + 60px));bottom:66px;width:440px;height:440px;z-index:2;animation:roll 1.8s cubic-bezier(.15,.75,.25,1) forwards;transform:translateX(-900px)}
 .tyre svg{width:100%;height:100%;animation:spin 1.8s cubic-bezier(.15,.75,.25,1) forwards}
 @keyframes roll{to{transform:none}}
 @keyframes spin{from{transform:rotate(-720deg)}to{transform:none}}
 .tyre .rim{transform-origin:210px 210px;animation:idle 9s 1.8s linear infinite}
 @keyframes idle{to{transform:rotate(360deg)}}
-.skid{position:absolute;right:calc(9vw + 120px);bottom:66px;height:14px;width:0;background:repeating-linear-gradient(90deg,#000a 0 10px,transparent 10px 16px);z-index:1;animation:skid 1.8s cubic-bezier(.15,.75,.25,1) forwards;transform-origin:right}
+.skid{position:absolute;right:calc(max(9vw,calc((100vw - 1360px)/2 + 60px)) + 120px);bottom:66px;height:14px;width:0;background:repeating-linear-gradient(90deg,#000a 0 10px,transparent 10px 16px);z-index:1;animation:skid 1.8s cubic-bezier(.15,.75,.25,1) forwards;transform-origin:right}
 @keyframes skid{to{width:560px;opacity:.6}}
-.rate{position:absolute;right:calc(9vw + 300px);top:150px;z-index:3;background:#fff;color:#111;padding:14px 18px;border-radius:6px;box-shadow:0 20px 40px #0008;opacity:0;animation:pop .6s 1.7s cubic-bezier(.3,1.5,.5,1) forwards}
+.rate{position:absolute;right:calc(max(9vw,calc((100vw - 1360px)/2 + 60px)) + 300px);top:150px;z-index:3;background:#fff;color:#111;padding:14px 18px;border-radius:6px;box-shadow:0 20px 40px #0008;opacity:0;animation:pop .6s 1.7s cubic-bezier(.3,1.5,.5,1) forwards}
 .rate b{font-family:O;font-size:34px;display:block;line-height:1}.rate span{color:#e8a600;letter-spacing:2px}.rate small{display:block;font-size:12px;color:#555;margin-top:2px}
 @keyframes pop{from{opacity:0;transform:scale(.6) rotate(-6deg)}to{opacity:1;transform:rotate(-3deg)}}
 /* sections */
-section{padding:110px 5vw;position:relative}
+section{padding:110px max(5vw,calc((100vw - 1360px)/2));position:relative}
 .kk{font-size:13px;letter-spacing:.25em;color:var(--y);font-weight:600;display:flex;align-items:center;gap:12px}
 .kk:before{content:"";width:28px;height:3px;background:var(--y)}
 h2{font-size:60px;line-height:1;font-weight:700;margin:16px 0 0}
@@ -140,6 +145,11 @@ h2{font-size:60px;line-height:1;font-weight:700;margin:16px 0 0}
 @keyframes pl{from{transform:scale(.5);opacity:1}to{transform:scale(3.2);opacity:0}}
 .pin div{background:var(--y);color:#111;font-weight:700;padding:10px 14px;white-space:nowrap;font-size:14px;position:relative}
 .pin div:after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:var(--y)}
+/* cookies */
+.ck{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:560px;margin-left:auto;background:#1c1d21;border:1px solid #ffffff1f;border-left:4px solid var(--y);padding:18px 20px;box-shadow:0 20px 50px #000a;font-size:14px;line-height:1.55;color:#d8d9dc;transform:translateY(140%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.ck.on{transform:none}.ck b{color:#fff}.ck a{color:var(--y);text-decoration:underline}
+.ck .cb{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+.ck button{font:inherit;font-weight:700;cursor:pointer;border:0;background:var(--y);color:#111;padding:10px 18px;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
 /* kontakt karta */
 .kh{font-family:O;text-transform:uppercase;font-size:26px;font-weight:500;margin-bottom:22px}
 .kb{position:relative;display:flex;align-items:center;gap:18px;background:var(--as3);padding:20px 22px;margin-top:14px;overflow:hidden;transition:transform .2s,background .2s;border-left:4px solid var(--y)}
@@ -162,12 +172,12 @@ h2{font-size:60px;line-height:1;font-weight:700;margin:16px 0 0}
 .mb{position:absolute;left:24px;bottom:24px;right:24px;display:flex;gap:10px;flex-wrap:wrap;z-index:3}
 .mb a{background:#131417e6;border:1.5px solid #ffffff30;padding:12px 16px;font-weight:600;font-size:14px;transition:.2s}.mb a:hover{border-color:var(--y);color:var(--y)}
 footer a{color:#9a9ca3}footer a:hover{color:var(--y)}
-footer{padding:30px 5vw;color:#6d6f75;font-size:14px;display:flex;justify-content:space-between;border-top:1px solid #ffffff10}
+footer{padding:30px max(5vw,calc((100vw - 1360px)/2));color:#6d6f75;font-size:14px;display:flex;justify-content:space-between;border-top:1px solid #ffffff10}
 @media(min-width:901px) and (max-width:1250px){.tyre{width:330px;height:330px;right:2vw}.skid{right:calc(2vw + 90px)}.rate{right:calc(2vw + 230px);top:130px}.hc{max-width:52vw}h1{font-size:76px}}
 @media(max-width:900px){.hero{height:900px!important}.tyre{width:190px!important;height:190px!important;right:-50px!important;bottom:80px!important}.skid{display:none}.lg small{display:none}.tel .tn{display:none}.tel:after{content:"Zavolat"}nav{gap:12px;padding:16px 5vw}.b2{background:#131417}.kb b{font-size:24px}.kb2 b{font-size:14.5px}.kb .ka{display:none}.kb{padding:16px;gap:14px}.kb .ki{width:46px;height:46px}.wz{padding:26px 20px}.hc{top:110px;right:5vw}.bigtel{font-size:34px}footer{flex-direction:column;gap:8px}.tel{padding:10px 14px}.lg span{font-size:17px}#poptavka{gap:40px}section{padding:80px 5vw}.stt b{font-size:48px}.map{height:360px}h1{font-size:54px}.tyre{width:220px;height:220px;right:-30px}.rate{display:none}.sv,#poptavka,#pneu,#kontakt,.stt{grid-template-columns:1fr}.n{display:none}h2{font-size:42px}.big{height:300px}.big svg{width:300px;height:300px}.sh{display:block}}
 </style></head><body>
 <nav id="nav"><a class="lg" href="#"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="#ffc21a" stroke-width="4"/><circle cx="20" cy="20" r="7" fill="#ffc21a"/><g stroke="#ffc21a" stroke-width="3"><path d="M20 13V4M20 27v9M13 20H4M27 20h9"/></g></svg><span>Autoservis Ke Kotlářce<small>AUTO · PNEU · RYCHLOSERVIS</small></span></a>
-<a class="n" href="#sluzby">Služby</a><a class="n" href="#poptavka">Objednat</a><a class="n" href="#pneu">Pneuservis</a><a class="n" href="#kontakt">Kontakt</a>
+<a class="n" href="#sluzby">Služby</a><a class="n" href="#poptavka">Objednat</a><a class="n" href="#kontakt">Kontakt</a>
 <a class="tel" href="tel:+420770633644"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="#111" d="M6.6 10.8a15.2 15.2 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span class="tn">770 633 644</span></a></nav>
 
 <header class="hero"><div class="grid"></div>
@@ -197,30 +207,23 @@ footer{padding:30px 5vw;color:#6d6f75;font-size:14px;display:flex;justify-conten
 <a class="kb kb2" href="mailto:jindrasedivy@seznam.cz?subject=Objedn%C3%A1n%C3%AD%20opravy" data-go><span class="ki"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></svg></span><span><small>Napsat e-mail</small><b>jindrasedivy@seznam.cz</b></span><span class="ka">→</span></a>
 <div class="kt">🕗 Každý den 9:00–17:00 · Ke Kotlářce 275/2, Praha 5</div></div></section>
 
-<section id="pneu"><div class="big rv"><svg viewBox="0 0 460 460" id="bt"><circle cx="230" cy="230" r="225" fill="#0b0b0c"/><g id="tg" style="transform-origin:230px 230px"><g id="tr2" fill="#1e1f23"></g></g><circle cx="230" cy="230" r="140" fill="#131417" stroke="#ffc21a" stroke-width="3"/><text id="szn" x="230" y="222" text-anchor="middle" fill="#ffc21a" font-family="O" font-size="56" font-weight="700">ZIMA</text><text x="230" y="268" text-anchor="middle" fill="#fff" font-family="O" font-size="26" letter-spacing="4">JE TADY</text></svg></div>
-<div class="rv"><div class="kk">PNEUSERVIS</div><h2>Přezujeme Vás<br>bez front</h2>
-<ul class="chk"><li><b>01</b>Přezutí kol</li><li><b>02</b>Vyvážení</li><li><b>03</b>Oprava defektu</li><li><b>04</b>Kontrola dezénu</li></ul>
-<div class="sez" id="sez">❄ Zimní pneumatiky jsou povinné při zimních podmínkách. Nečekejte na první sníh.</div></div></section>
-
-<div class="stt rv"><div><b data-c="5,0">5,0</b><span>★ hodnocení zákazníků na Google</span></div><div><b>Všechny</b><span>značky osobních aut</span></div><div><b>3 v 1</b><span>autoservis, pneuservis, rychloservis</span></div></div>
-
 <section id="kontakt"><div class="rv"><div class="kk">KONTAKT</div><h2>Najdete nás<br>Ke Kotlářce</h2>
-<div class="ci"><div><span class="ic">📍</span><span><small>Adresa</small><strong>Ke Kotlářce 275/2<br>150 00 Praha 5 – Košíře</strong></span></div><div><span class="ic">🕗</span><span><small>Otevírací doba</small><strong>Po–Ne 9:00–17:00</strong></span></div></div>
-<a class="bigtel" href="tel:+420770633644">770 633 644</a></div>
+<div class="ci"><div><span class="ic">📍</span><span><small>Adresa</small><strong>Ke Kotlářce 275/2<br>150 00 Praha 5 – Košíře</strong></span></div><div><span class="ic">🕗</span><span><small>Otevírací doba</small><strong>Po–Ne 9:00–17:00</strong></span></div></div></div>
 <div class="map rv"><svg viewBox="0 0 600 460" fill="none"><g stroke="#25272c" stroke-width="18" stroke-linecap="round"><path class="rd" d="M-20 380 C120 330 230 250 330 200 S520 90 640 60"/><path class="rd" d="M60 -20 C120 120 220 210 320 205 S470 300 520 480"/></g><g stroke="#1c1d21" stroke-width="9"><path class="rd" d="M-20 150 L640 250"/><path class="rd" d="M200 -20 L150 480"/><path class="rd" d="M430 -20 L470 480"/><path class="rd" d="M-20 60 L640 120"/></g><g stroke="#ffc21a55" stroke-width="3" stroke-dasharray="10 10"><path d="M-20 380 C120 330 230 250 330 200 S520 90 640 60"/></g><text x="40" y="420" fill="#4d5057" font-family="D" font-size="15">Plzeňská</text><text x="350" y="245" fill="#4d5057" font-family="D" font-size="15">Ke Kotlářce</text></svg>
 <div class="pin"><div>Autoservis Ke Kotlářce</div></div><div class="mb"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=50.0700902,14.3609188" target="_blank" rel="noopener">Navigovat · Google Mapy</a><a href="https://mapy.cz/zakladni?q=Ke%20Kotl%C3%A1%C5%99ce%20275%2F2%2C%20Praha&amp;source=coor&amp;x=14.3609188&amp;y=50.0700902&amp;z=17" target="_blank" rel="noopener">Mapy.cz</a></div></div></section>
-<footer><span>© <span id="yr">2026</span> Autoservis, pneuservis, rychloservis Ke Kotlářce · Ke Kotlářce 275/2, Praha 5</span><span><a href="tel:+420770633644">Tel. 770 633 644</a> · Web: <a href="https://marikmedia.cz" target="_blank" rel="noopener">marikmedia.cz</a></span></footer>
+<footer><span>© <span id="yr">2026</span> Autoservis, pneuservis, rychloservis Ke Kotlářce · Ke Kotlářce 275/2, Praha 5</span><span><a href="tel:+420770633644">Tel. 770 633 644</a> · <a href="soukromi/">Ochrana osobních údajů</a> · <a href="#" id="ckset">Cookies</a> · Web: <a href="https://marikmedia.cz" target="_blank" rel="noopener">marikmedia.cz</a></span></footer>
+<div class="ck" id="ck" role="dialog" aria-label="Cookies"><b>Cookies:</b> Tento web nepoužívá analytické ani reklamní cookies a nesleduje Vás. Ukládáme jen technicky nutnou informaci o tom, že jste tuto zprávu zavřeli. <a href="soukromi/">Zásady ochrany osobních údajů</a><div class="cb"><button type="button" id="ckok">Rozumím</button></div></div>
 <script>
 const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('s',scrollY>40));
 function tread(id,cx,r,n,w,h){const g=document.getElementById(id);let s='';for(let i=0;i<n;i++){const a=i*360/n;s+=`<rect x="${cx-w/2}" y="${cx-r}" width="${w}" height="${h}" rx="3" transform="rotate(${a} ${cx} ${cx}) skewX(-18)" />`}g.innerHTML=s}
-tread('tr',210,203,44,14,46);tread('tr2',230,223,48,14,52);
+tread('tr',210,203,44,14,46);
 (function(){const g=document.getElementById('sp');let s='';for(let i=0;i<5;i++){s+=`<path d="M200 170 L220 170 L232 95 Q210 88 188 95Z" transform="rotate(${i*72} 210 210)"/>`}g.innerHTML=s;
 const n=document.getElementById('nt');s='';for(let i=0;i<5;i++){s+=`<circle cx="210" cy="190" r="4" transform="rotate(${i*72+36} 210 210)"/>`}n.innerHTML=s})();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on')}}),{threshold:.2});document.querySelectorAll('.rv,.map').forEach(e=>io.observe(e));
-const bt=document.getElementById('tg');addEventListener('scroll',()=>{bt.style.transform=`rotate(${scrollY*.25}deg)`});
 const $=id=>document.getElementById(id);
 document.querySelectorAll('[data-go]').forEach(k=>k.addEventListener('click',e=>{e.preventDefault();const r=k.getBoundingClientRect();k.style.setProperty('--x',(e.clientX?e.clientX-r.left:r.width/2)+'px');k.style.setProperty('--y0',(e.clientY?e.clientY-r.top:r.height/2)+'px');k.classList.remove('go');void k.offsetWidth;k.classList.add('go');setTimeout(()=>{location.href=k.href;setTimeout(()=>k.classList.remove('go'),400)},480)}));
 document.querySelectorAll('a[href="#poptavka"]').forEach(a=>a.addEventListener('click',()=>{const c=$('kc');setTimeout(()=>{c.classList.remove('ping');void c.offsetWidth;c.classList.add('ping')},650)}));
 /* sezóna: zima říjen–březen, jinak léto */
-(function(){const m=new Date().getMonth();if(m>=3&&m<=8){$('szn').textContent='LÉTO';$('sez').textContent='☀ Přezutí na letní pneumatiky: s letními gumami brzdíte v teple kratší dráhu a ušetříte palivo.'}$('yr').textContent=new Date().getFullYear()})();
+$('yr').textContent=new Date().getFullYear();
+(function(){const c=$('ck');let ok=null;try{ok=localStorage.getItem('kk_ck')}catch(e){}if(!ok)setTimeout(()=>c.classList.add('on'),900);$('ckok').onclick=()=>{try{localStorage.setItem('kk_ck','1')}catch(e){}c.classList.remove('on')};$('ckset').onclick=e=>{e.preventDefault();c.classList.add('on')}})();
 </script></body></html>
