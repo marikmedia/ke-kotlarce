@@ -5,10 +5,11 @@ Spravuje [Marik Media](https://marikmedia.cz).
 
 ## Poptávkový formulář
 
-Odesílá přes Web3Forms. Klíč patří do `W3KEY` v `index.html` a musí být z účtu klienta, ne Marik Media (samostatný limit).
+Dokud je `W3KEY` v `index.html` prázdný, formulář připraví e-mail v poště návštěvníka a nic neodesílá sám.
+S klíčem odesílá přes Web3Forms. Klíč musí být z účtu klienta, ne Marik Media (samostatný limit).
 
-- Zapnout: vložit klíč do `W3KEY`.
-- Vypnout: `W3KEY=''`, formulář z webu zmizí a zůstane telefon a e-mail.
+- Vypnout: `FORM=false`, zůstane telefon a e-mail.
 - Změnit příjemce: vložit klíč vytvořený pro nový e-mail.
-- Náhled bez odesílání: spustit web na `localhost`.
-- Text v `soukromi/` o formuláři zveřejnit až spolu s klíčem.
+- Při vložení klíče nahradit v `soukromi/` větu „Poptávkový formulář jen připraví e-mail…“ tímto textem:
+
+> Poptávky z formuláře nám na e-mail doručuje služba Web3Forms (Web3Creative, Indie) jako zpracovatel; údaje při tom mohou být zpracovány i mimo EU a služba je uchovává nejdéle 3 roky.
